@@ -1,0 +1,5 @@
+model,evaluated_users,precision_at_10,recall_at_10,users_with_hit,average_recommendations
+Hybrid (60% CF + 40% Content),500,0.1618,0.1648483430078245,371,10.0
+Collaborative Filtering,500,0.119,0.13283565352415627,320,9.884
+Content-Based Filtering,500,0.1124,0.10104355601487748,290,9.98
+Popularity Baseline,500,0.0352,0.029640825253162553,140,10.0
