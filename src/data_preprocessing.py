@@ -181,8 +181,4 @@ def split_ratings(ratings):
 
 if __name__ == "__main__":
 
-    ratings,movies,tags,links = load_data()
-
-    train_ratings, validation_ratings, test_ratings = split_ratings(ratings)
-
-    ratings, movies, tags, cbf_df,links,train_ratings,validation_ratings,test_ratings = preprocess_data()
+    preprocess_data()

@@ -43,17 +43,22 @@ def recommend_popular_movies(
 
     return recommendations.reset_index(drop=True)
 
-train_ratings = pd.read_parquet(PROCESSED_DATA_DIR/"train_ratings.parquet")
-movie_metadata = pd.read_parquet(PROCESSED_DATA_DIR/"movie_metadata.parquet")
+def main():
 
-popularity_ranking = build_popularity_ranking(train_ratings, movie_metadata)
+    train_ratings = pd.read_parquet(PROCESSED_DATA_DIR/"train_ratings.parquet")
+    movie_metadata = pd.read_parquet(PROCESSED_DATA_DIR/"movie_metadata.parquet")
 
-new_user_recommendations = recommend_popular_movies(popularity_ranking)
+    popularity_ranking = build_popularity_ranking(train_ratings, movie_metadata)
 
-print(new_user_recommendations.to_string(index=False))
+    new_user_recommendations = recommend_popular_movies(popularity_ranking)
 
-watched_movie_ids = [318, 356, 296]
+    print(new_user_recommendations.to_string(index=False))
 
-filtered_recommendations = recommend_popular_movies(popularity_ranking,watched_movie_ids=watched_movie_ids)
+    watched_movie_ids = [318, 356, 296]
 
-print(filtered_recommendations.to_string(index=False))
+    filtered_recommendations = recommend_popular_movies(popularity_ranking,watched_movie_ids=watched_movie_ids)
+
+    print(filtered_recommendations.to_string(index=False))
+
+if __name__ == "__main__":
+    main()

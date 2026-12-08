@@ -75,7 +75,8 @@ def get_top_neighbors(cf_similarity_matrix,cf_eval_users,cf_eval_row,user_to_idx
         similarities[own_idx] = -np.inf
 
         # Find top K similar users
-        neighbor_indices = np.argpartition(similarities, -top_k)[-top_k:]
+        effective_k = min(top_k, len(similarities))
+        neighbor_indices = np.argpartition(similarities,-effective_k)[-effective_k:]
 
         # Sort neighbors by similarity
         neighbor_indices = neighbor_indices[np.argsort(similarities[neighbor_indices])[::-1]]
@@ -204,7 +205,9 @@ def get_user_neighbors(user_id,train_matrix,user_to_idx,top_k=CF_TOP_K):
     similarities[user_idx] = -np.inf
 
     # 5. Select the top K neighbors efficiently.
-    neighbor_indices = np.argpartition(similarities,-top_k)[-top_k:]
+    effective_k = min(top_k, len(similarities))
+
+    neighbor_indices = np.argpartition(similarities,-effective_k)[-effective_k:]
 
     # 6. Sort neighbors by descending similarity.
     neighbor_indices = neighbor_indices[np.argsort(similarities[neighbor_indices])[::-1]]

@@ -1,27 +1,93 @@
-# Environment variables and secrets
-.env
-.env.*
 
+# ==============================
 # Python
-.pytest_cache/
-.mypy_cache/
-.coverage
-htmlcov/
+# ==============================
 __pycache__/
 *.py[cod]
-.venv/
+*$py.class
+*.so
 
+# ==============================
+# Virtual environments
+# ==============================
+.venv/
+venv/
+env/
+ENV/
+
+# ==============================
+# Environment variables / secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
 # Jupyter
+# ==============================
 .ipynb_checkpoints/
 
-# IDE
-.vscode/
+# ==============================
+# Testing and coverage
+# ==============================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
 
-# Logs
+# ==============================
+# Build / packaging
+# ==============================
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# ==============================
+# Logs and temporary files
+# ==============================
 *.log
+logs/
+*.tmp
+*.bak
+*.swp
+*.swo
+temp/
+tmp/
 
-# Temporary files
+# ==============================
+# IDE and editor
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# OS-generated files
+# ==============================
 .DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Experiment tracking
+# ==============================
+mlruns/
+mlartifacts/
+
+# ==============================
+# Streamlit
+# ==============================
+.streamlit/secrets.toml
+
+# ==============================
+# Local databases
+# ==============================
+*.sqlite
+*.sqlite3
+*.db
 
 # Raw MovieLens datasets
 data/raw/
@@ -29,6 +95,3 @@ data/raw/
 # Local testing scripts
 test.py
 omdb_test.py
-
-# Operating system files
-Thumbs.db

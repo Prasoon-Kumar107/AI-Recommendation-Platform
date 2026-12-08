@@ -1,19 +1,82 @@
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ipynb_checkpoints/
 
+# ==============================
+# Git and GitHub
+# ==============================
 .git/
 .github/
+.gitattributes
 
-.env
-.env.*
+# ==============================
+# Python environments and caches
+# ==============================
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+**/__pycache__/
+*.py[cod]
 
-notebooks/
-Output/
+# ==============================
+# Testing
+# ==============================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
 tests/
 
-*.log
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+*.ipynb
+
+# ==============================
+# IDE and OS files
+# ==============================
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Environment files and secrets
+# ==============================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ==============================
+# Experiment tracking
+# ==============================
+mlruns/
+mlartifacts/
+
+# ==============================
+# Logs and temporary files
+# ==============================
+*.log
+logs/
+*.tmp
+*.bak
+temp/
+tmp/
+
+# ==============================
+# Documentation
+# ==============================
+README.md
+LICENSE
+CONTRIBUTING.md
+
+# ==============================
+# Development-only files
+# ==============================
+omdb_test.py
+test.py
+inspect_similarity_sources.py
+validate_demo_movie_lookup.py
+validate_demo_similar_movies.py

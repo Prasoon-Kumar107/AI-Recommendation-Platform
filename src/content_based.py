@@ -2,11 +2,9 @@ import numpy as np
 import pandas as pd
 import joblib
 
-from scipy.sparse import load_npz,save_npz
+from scipy.sparse import save_npz
 from src.text_utils import preprocess_text
 from src.config import PROCESSED_DATA_DIR,CBF_CANDIDATES,RELEVANT_RATING_THRESHOLD
-from src.data_preprocessing import load_data,split_ratings
-from src.collaborative_filtering import create_user_item_matrix
 from src.evaluation import select_evaluation_users
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity

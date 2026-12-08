@@ -5,7 +5,7 @@ from src.config import (RANDOM_STATE,RELEVANT_RATING_THRESHOLD,EVALUATION_K)
 def select_evaluation_users(validation_ratings, sample_size=500):
 
     # Identify users having at least one relevant validation rating.
-    validation_cf_pool = validation_ratings[validation_ratings["rating"] >= 4.0]
+    validation_cf_pool = validation_ratings[validation_ratings["rating"] >= RELEVANT_RATING_THRESHOLD]
 
     evaluation_pool = np.sort(validation_cf_pool["userId"].unique())
 
@@ -66,6 +66,13 @@ def evaluate_recommendations(recommendations,validation_ratings):
         precision_scores.append(precision)
         recall_scores.append(recall)
         ndcg_scores.append(ndcg)
+
+    if not precision_scores:
+        return {
+            "Precision@10": 0.0,
+            "Recall@10": 0.0,
+            "NDCG@10": 0.0
+        }
 
     return {
         "Precision@10": np.mean(precision_scores),
